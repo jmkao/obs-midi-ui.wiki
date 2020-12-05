@@ -16,3 +16,5 @@ Visit the [online SPA](https://aniclover.com/obs-html-control/) in your browser.
 * WebMIDI has some peculiar internal behavior where on some platforms and some conditions, it will attempt to grab control of all available MIDI devices on a device when initialized, and will not release them until the application is quit. This is innocuous for platforms and MIDI device drivers which permit multiple simultaneous connections, however the default Windows class MIDI device only permits a single connection to be open to a device at once. As a result, it may not be possible to release device connections without quitting the application. In the case of the Electron app, this is fairly straightforward - just quit the app. In the case of SPA, this requires quitting your whole browser and may be an annoyance if you have many other unrelated pages open.
 
 ## [Dev & Build Setup](Dev-&-Build-Setup)
+
+## [MIDI Dispatchers](MIDI-Dispatchers)
