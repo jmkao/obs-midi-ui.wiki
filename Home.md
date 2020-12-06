@@ -21,7 +21,7 @@ The Connection Address field accepts addresses in the following formats:
 
 ## Considerations between Electron and SPA versions
 
-* obs-websocket is an unencrypted ws:// endpoint. Due to browser security constraints, the SPA version can only connect to localhost:4444. Attempting to connect directly to a remote OBS Studio will fail. The Electron app version has no such constraint.
+* obs-websocket is an unencrypted ws:// endpoint. Due to browser security constraints, the SPA version can only connect to localhost ports if served from HTTPS. Attempting to connect directly to a remote OBS Studio address will fail. The Electron app version has no such constraint.
   * This presents a challenge if you wish to run this application on a tablet device since you would have to use the SPA version and the OBS Studio would always be remote. One possible workaround is to use a service such as **ngrok** or **localtunnel** to expose your websocket as a public HTTPS endpoint.
 
 * WebMIDI has some peculiar internal behavior where on some platforms and some conditions, it will attempt to grab control of all available MIDI devices on a device when initialized, and will not release them until the application is quit. This is innocuous for platforms and MIDI device drivers which permit multiple simultaneous connections, however the default Windows class MIDI device only permits a single connection to be open to a device at once. As a result, it may not be possible to release device connections without quitting the application. In the case of the Electron app, this is fairly straightforward - just quit the app. In the case of SPA, this requires quitting your whole browser and may be an annoyance if you have many other unrelated pages open.
