@@ -10,9 +10,9 @@ npm install
 quasar dev -m electron
 ```
 
-### Start the SPA app in development mode (hot-code reloading, error reporting, etc.)
+### Start the SPA app in development mode (which will pop-up in a browser window/tab)
 ```bash
-quasar dev -m electron
+quasar dev
 ```
 
 ### Build Electron into `dist/electron`
