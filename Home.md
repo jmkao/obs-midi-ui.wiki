@@ -4,9 +4,9 @@ obs-midi-ui controls an OBS Studio via the [obs-websocket plugin](https://github
 
 ## Installation
 
-Download the relevant Electron package from the [releases page](https://github.com/jmkao/obs-midi-ui/releases)
+Download the relevant Electron package from the **[releases page](https://github.com/jmkao/obs-midi-ui/releases)**
 
-Visit the [online SPA](https://aniclover.com/obs-html-control/) in your browser.
+Visit the **[online SPA](https://aniclover.com/obs-html-control/)** in your browser.
 
 ## Usage Notes
 
