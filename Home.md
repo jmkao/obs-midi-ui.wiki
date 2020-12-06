@@ -2,6 +2,8 @@
 
 obs-midi-ui controls an OBS Studio via the [obs-websocket plugin](https://github.com/Palakis/obs-websocket) specifically for the purpose of operating a multi-stream festival where potentially large numbers of performers will be connecting to a custom RTMP server and the OBS Studio being controlled will mux and sequence the streams from the custom RTMP server to a single public streaming endpoint.
 
+<img src="https://i.imgur.com/MSn9Dhv.png" width="800">
+
 ## Installation
 
 Download the relevant Electron package from the **[releases page](https://github.com/jmkao/obs-midi-ui/releases)**
