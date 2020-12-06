@@ -8,6 +8,17 @@ Download the relevant Electron package from the [releases page](https://github.c
 
 Visit the [online SPA](https://aniclover.com/obs-html-control/) in your browser.
 
+## Usage Notes
+
+The Connection Address field accepts addresses in the following formats:
+
+* `<IP Address | Host name>` defaults to plain websocket to port 80
+* `<IP Address | Host name>:<port>` defaults to plain websocket to the designated port
+* `ws://<IP Address | Host name>` defaults to port 80 plain websocket connection
+* `wss://<IP Address | Host name>` defaults to port 443 secure websocket connection
+* `ws://<IP Address | Host name>:<port>` fully specified plain websocket connection
+* `wss://<IP Address | Host name>:<port` fully specified secure websocket connection
+
 ## Considerations between Electron and SPA versions
 
 * obs-websocket is an unencrypted ws:// endpoint. Due to browser security constraints, the SPA version can only connect to localhost:4444. Attempting to connect directly to a remote OBS Studio will fail. The Electron app version has no such constraint.
