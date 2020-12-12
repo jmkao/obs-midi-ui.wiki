@@ -3,6 +3,18 @@ MIDI input and (optional) output devices can be selected in the dropdown.
 
 Buttons and faders respond to events, which will be sent based on the return value of user-entered JavaScript snippets. There are two snippets, one for input handling (controls originating from a MIDI device) and one for output handling (commands sent to a MIDI device). The snippets will be saved in Local Storage for use between application restarts, but there is otherwise no open or save behavior other than via copy-paste.
 
+## Identifying MIDI Controls
+
+Even for the simple fader recipe, you will need to identify how the controls on your MIDI device are identified. Every MIDI input control will be on a **channel** and be either a **Control Change (CC)** or a **Note On** event.
+
+Faders are almost always CC inputs (which carry a value), whereas buttons may either be CC (with a value of 0 or 127 to indicate on/off) or NoteOn (with a velocity that can usually be ignored).
+
+To see what messages your device control sends, there is logging built in to indicate this which can be accessed via:
+1. Ensure that you are **disconnected** from the websocket
+1. Select your MIDI Input Device and Attach MIDI
+1. Open the Developer Tools console via menu or via Control/Command-Shift-i
+1. Press/move the control. The Console log should indicate the Channel and Control Channel number or Note Number.
+
 ## Example Dispatcher Recipes
 Here are some examples that were/are used by the author.
 
