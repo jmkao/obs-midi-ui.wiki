@@ -325,11 +325,13 @@ const ZERO_TO_MF = [
 console.log(eventData);
 
 function remapMF (note) {
+  var mapNote = note
   if (note >= 0 && note < 64) {
-    return ZERO_TO_MF[note]
-  } else {
-    return note
+
+    mapNote = ZERO_TO_MF[note]
   }
+  console.log(`remapMF() output note ${note} to ${mapNote}`)
+  return mapNote
 }
 
 if (eventData.name === 'scene') {
