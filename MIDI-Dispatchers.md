@@ -182,6 +182,8 @@ if (eventData.name === 'scene') {
 The MIDI Fighter 3D has buttons mapped from bottom to top. This mapping positions the bank controls at the bottom via a remapping array. Either sources or scenes can be controlled, but not both with this script. Set either SCENE_BTN_CHANNEL or SOURCE_BTN_CHANNEL to 3 to match the MIDI Fighter's arcade buttons.
 
 ```
+/* eslint-disable no-undef */
+/* eslint-disable semi */
 // Input: midiData {channel, control, value} or {channel, note}
 // Output: [ eventName, eventData ]
 
@@ -227,7 +229,10 @@ const ZERO_TO_MF = [
 
 function mfRemap (data) {
   if (data.channel === MF_CHANNEL && data.note && data.note > 35 && data.note < 100) {
-    data.note = ZERO_TO_MF.indexOf(data.note)
+    mapNote = ZERO_TO_MF.indexOf(data.note)
+    console.log(`mfRemap() note ${data.note} to ${mapNote}`)
+
+    data.note = mapNote
   }
 
   return data
